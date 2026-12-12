@@ -37,7 +37,7 @@ jobs:
           NEXT_PUBLIC_DEPLOY_MODE: github
           NEXT_PUBLIC_GITHUB_REPO: matichanx3x3/testingWebApp
           NEXT_PUBLIC_GITHUB_BRANCH: main
-          NEXT_PUBLIC_BASE_PATH: /<repo>
+          NEXT_PUBLIC_BASE_PATH: /testingWebApp
           NEXT_TELEMETRY_DISABLED: "1"
         run: npm run build:static
 
