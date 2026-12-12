@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { EASE_IN, EASE_OUT, useMotionSettings } from '@/design-system/motion/MotionProvider';
 import { ScrollTrack } from '@/design-system/motion/ScrollTrack';
+import { useScrollLock } from '@/design-system/motion/useScrollLock';
 import { withBasePath } from '@/modules/utils/safe-url';
 
 export interface GalleryItem {
@@ -69,6 +70,8 @@ export function GalleryView({
 
   const activeItem = activeIndex !== null ? items[activeIndex] ?? null : null;
   const useSharedLayout = motionCfg.sharedElement && motionCfg.pace !== 'still';
+
+  useScrollLock(activeIndex !== null);
 
   function renderCard(item: GalleryItem, idx: number, extraClass = '') {
     const sharedId = useSharedLayout ? `gallery-${blockId}-${idx}` : undefined;
@@ -168,7 +171,7 @@ export function GalleryView({
             exit={{ opacity: 0, transition: { duration: timings.exit, ease: EASE_IN } }}
             transition={{ duration: timings.enter, ease: EASE_OUT }}
             onClick={closeLightbox}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center overscroll-contain bg-black/75 p-4 backdrop-blur-md"
           >
             <div
               onClick={(e) => e.stopPropagation()}

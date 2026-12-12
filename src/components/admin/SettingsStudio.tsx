@@ -6,6 +6,7 @@ import {
   SiteSnapshotSchema,
   type MotionPace,
   type NavPresetId,
+  type PageRecord,
   type RevealStyle,
   type SiteConfig,
 } from '@/lib/schema/types';
@@ -44,6 +45,7 @@ const NAV_PRESET_OPTIONS: { id: NavPresetId; label: string; summary: string }[] 
 export function SettingsStudio() {
   const { store, pushToast } = useAdmin();
   const [draft, setDraft] = useState<SiteConfig | null>(null);
+  const [pages, setPages] = useState<PageRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState<SettingsTab>('theme');
   const [importing, setImporting] = useState(false);
@@ -53,8 +55,14 @@ export function SettingsStudio() {
     async function load() {
       setLoading(true);
       try {
-        const cfg = await store.getConfig();
-        if (active) setDraft(cfg);
+        const [cfg, pageList] = await Promise.all([
+          store.getConfig(),
+          store.listPages().catch(() => [] as PageRecord[]),
+        ]);
+        if (active) {
+          setDraft(cfg);
+          setPages(pageList);
+        }
       } catch (err) {
         pushToast({
           tone: 'error',
@@ -469,6 +477,199 @@ export function SettingsStudio() {
                     className="wh-target w-full px-3 text-sm"
                     style={inputStyle}
                   />
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:items-end">
+                  <label
+                    className="flex cursor-pointer items-center gap-2 py-2 text-sm"
+                    style={{ color: 'var(--wh-text-secondary)' }}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={draft.nav.hideOnScroll ?? true}
+                      onChange={(e) =>
+                        setDraft({
+                          ...draft,
+                          nav: { ...draft.nav, hideOnScroll: e.target.checked },
+                        })
+                      }
+                    />
+                    <span>Ocultar barra al hacer scroll</span>
+                  </label>
+
+                  <div>
+                    <label
+                      htmlFor="nav-hide-scroll-margin"
+                      className="mb-1 block text-xs"
+                      style={{ color: 'var(--wh-text-secondary)' }}
+                    >
+                      Margen de scroll para ocultar (px)
+                    </label>
+                    <input
+                      id="nav-hide-scroll-margin"
+                      type="number"
+                      min={0}
+                      max={600}
+                      step={10}
+                      disabled={!(draft.nav.hideOnScroll ?? true)}
+                      value={draft.nav.hideScrollMargin ?? 80}
+                      onChange={(e) => {
+                        const raw = Number(e.target.value);
+                        const clamped = Number.isFinite(raw)
+                          ? Math.min(600, Math.max(0, Math.round(raw)))
+                          : 80;
+                        setDraft({
+                          ...draft,
+                          nav: { ...draft.nav, hideScrollMargin: clamped },
+                        });
+                      }}
+                      className="wh-target w-full px-3 text-sm disabled:opacity-50"
+                      style={inputStyle}
+                    />
+                  </div>
+                </div>
+
+                {/* Botón de acción principal (CTA) */}
+                <div
+                  className="space-y-3 pt-3"
+                  style={{ borderTop: '1px solid var(--wh-border)' }}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-medium" style={{ color: 'var(--wh-text-primary)' }}>
+                      Botón destacado en barra (CTA)
+                    </span>
+                    <label
+                      className="flex cursor-pointer items-center gap-2 text-xs"
+                      style={{ color: 'var(--wh-text-secondary)' }}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={Boolean(draft.nav.cta)}
+                        onChange={(e) =>
+                          setDraft({
+                            ...draft,
+                            nav: {
+                              ...draft.nav,
+                              cta: e.target.checked
+                                ? draft.nav.cta ?? { label: 'Contacto', href: '#contacto' }
+                                : undefined,
+                            },
+                          })
+                        }
+                      />
+                      <span>Mostrar botón</span>
+                    </label>
+                  </div>
+
+                  {draft.nav.cta ? (
+                    <div className="space-y-3">
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        <div>
+                          <label
+                            htmlFor="nav-cta-label"
+                            className="mb-1 block text-xs"
+                            style={{ color: 'var(--wh-text-secondary)' }}
+                          >
+                            Texto del botón
+                          </label>
+                          <input
+                            id="nav-cta-label"
+                            type="text"
+                            maxLength={40}
+                            value={draft.nav.cta.label}
+                            onChange={(e) =>
+                              setDraft({
+                                ...draft,
+                                nav: {
+                                  ...draft.nav,
+                                  cta: {
+                                    label: e.target.value,
+                                    href: draft.nav.cta?.href ?? '#contacto',
+                                  },
+                                },
+                              })
+                            }
+                            className="wh-target w-full px-3 text-sm"
+                            style={inputStyle}
+                          />
+                        </div>
+
+                        <div>
+                          <label
+                            htmlFor="nav-cta-page"
+                            className="mb-1 block text-xs"
+                            style={{ color: 'var(--wh-text-secondary)' }}
+                          >
+                            Enlazar a página existente
+                          </label>
+                          <select
+                            id="nav-cta-page"
+                            value={
+                              pages.some((p) => (p.slug === '' ? '/' : `/${p.slug}`) === draft.nav.cta?.href)
+                                ? draft.nav.cta?.href
+                                : '__custom__'
+                            }
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              if (val === '__custom__') return;
+                              setDraft({
+                                ...draft,
+                                nav: {
+                                  ...draft.nav,
+                                  cta: {
+                                    label: draft.nav.cta?.label ?? 'Contacto',
+                                    href: val,
+                                  },
+                                },
+                              });
+                            }}
+                            className="wh-target w-full px-3 text-sm"
+                            style={inputStyle}
+                          >
+                            <option value="__custom__">URL o ancla personalizada</option>
+                            {pages.map((p) => {
+                              const path = p.slug === '' ? '/' : `/${p.slug}`;
+                              return (
+                                <option key={p.id} value={path}>
+                                  {p.title} ({path}){p.status === 'draft' ? ' — borrador' : ''}
+                                </option>
+                              );
+                            })}
+                          </select>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="nav-cta-href"
+                          className="mb-1 block text-xs"
+                          style={{ color: 'var(--wh-text-secondary)' }}
+                        >
+                          Destino (URL, ruta o ancla)
+                        </label>
+                        <input
+                          id="nav-cta-href"
+                          type="text"
+                          placeholder="/contacto, #contacto, mailto:hola@estudio.com"
+                          value={draft.nav.cta.href}
+                          onChange={(e) =>
+                            setDraft({
+                              ...draft,
+                              nav: {
+                                ...draft.nav,
+                                cta: {
+                                  label: draft.nav.cta?.label ?? 'Contacto',
+                                  href: e.target.value,
+                                },
+                              },
+                            })
+                          }
+                          className="wh-target w-full px-3 text-sm"
+                          style={inputStyle}
+                        />
+                      </div>
+                    </div>
+                  ) : null}
                 </div>
 
                 <div>

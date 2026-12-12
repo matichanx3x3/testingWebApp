@@ -68,6 +68,8 @@ export const NavConfigSchema = z.object({
       href: SafeHrefSchema,
     })
     .optional(),
+  hideOnScroll: z.boolean().default(true),
+  hideScrollMargin: z.number().min(0).max(600).default(80),
 });
 export type NavConfig = z.infer<typeof NavConfigSchema>;
 
@@ -200,6 +202,8 @@ export function createDefaultSiteConfig(now = new Date().toISOString()): SiteCon
         { label: 'Proyectos', href: '/proyectos', previewSummary: 'Casos de estudio y trabajo seleccionado' },
       ],
       cta: { label: 'Contacto', href: '#contacto' },
+      hideOnScroll: true,
+      hideScrollMargin: 80,
     },
     motion: { ...DEFAULT_MOTION_CONFIG },
     footer: {

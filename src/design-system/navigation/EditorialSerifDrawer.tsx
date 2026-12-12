@@ -8,14 +8,31 @@ import { EASE_IN, EASE_OUT, useMotionSettings } from '@/design-system/motion/Mot
 import { IconSwap } from '@/design-system/motion/IconSwap';
 import { sanitizeHref, withBasePath } from '@/modules/utils/safe-url';
 import { useNavDisclosure } from './useNavDisclosure';
+import { useNavScrollHide } from './useNavScrollHide';
 
 export function EditorialSerifDrawer({ config }: { config: NavConfig }) {
   const { open, close, toggle, triggerRef, panelId } = useNavDisclosure();
-  const { timings } = useMotionSettings();
+  const { config: motionCfg, timings } = useMotionSettings();
+  const hidden = useNavScrollHide({
+    enabled: config.hideOnScroll,
+    margin: config.hideScrollMargin,
+    isMenuOpen: open,
+  });
 
   return (
-    <header
-      className="sticky top-0 z-40"
+    <motion.header
+      aria-hidden={hidden}
+      initial={false}
+      animate={{
+        y: hidden ? '-100%' : '0%',
+        opacity: hidden ? 0 : 1,
+      }}
+      transition={
+        motionCfg.pace === 'still'
+          ? { duration: 0 }
+          : { duration: hidden ? timings.exit : timings.enter, ease: hidden ? EASE_IN : EASE_OUT }
+      }
+      className={`sticky top-0 z-40 ${hidden ? 'pointer-events-none' : ''}`}
       style={{
         backgroundColor: 'var(--wh-bg)',
         borderBottom: '1px solid var(--wh-border)',
@@ -124,6 +141,6 @@ export function EditorialSerifDrawer({ config }: { config: NavConfig }) {
           </>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }
