@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-12T17:26:23.205Z",
+  "exportedAt": "2026-12-12T17:26:30.983Z",
   "config": {
     "siteName": "WebAppHub Studio",
     "tagline": "Portafolio editorial y bloques interactivos sin ruido.",
@@ -68,6 +68,23 @@
             "primaryCtaLabel": "Ver proyectos",
             "primaryCtaHref": "/proyectos"
           }
+        },
+        {
+          "id": "gallery-8cb7af34",
+          "type": "gallery",
+          "visible": true,
+          "props": {
+            "title": "Selección visual",
+            "caption": "",
+            "layout": "grid",
+            "items": [
+              {
+                "url": "/uploads/1797096381181-ConstanciaParticipacionTalleresGameJamSAITC.webp",
+                "alt": "",
+                "caption": ""
+              }
+            ]
+          }
         }
       ],
       "publishedBlocks": [
@@ -83,7 +100,7 @@
           }
         }
       ],
-      "updatedAt": "2026-12-12T12:00:00.000Z"
+      "updatedAt": "2026-12-12T17:26:30.983Z"
     },
     {
       "id": "page-b178eec8",
