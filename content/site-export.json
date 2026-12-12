@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-12T17:25:44.836Z",
+  "exportedAt": "2026-12-12T17:26:07.717Z",
   "config": {
     "siteName": "WebAppHub Studio",
     "tagline": "Portafolio editorial y bloques interactivos sin ruido.",
@@ -107,16 +107,5 @@
       "updatedAt": "2026-12-12T17:23:50.716Z"
     }
   ],
-  "media": [
-    {
-      "id": "media-91b47b08",
-      "filename": "1797096342924-Imagen-de-WhatsApp-2025-10-03-a-las-09.07.51_a0d857e6.webp",
-      "url": "/uploads/1797096342924-Imagen-de-WhatsApp-2025-10-03-a-las-09.07.51_a0d857e6.webp",
-      "mimeType": "image/webp",
-      "width": 1024,
-      "height": 768,
-      "altText": "prueba",
-      "createdAt": "2026-12-12T17:25:44.835Z"
-    }
-  ]
+  "media": []
 }
