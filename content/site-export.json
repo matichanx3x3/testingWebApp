@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-12T17:35:01.065Z",
+  "exportedAt": "2026-12-12T17:43:33.849Z",
   "config": {
     "siteName": "WebAppHub Studio",
     "tagline": "Portafolio editorial y bloques interactivos sin ruido.",
@@ -22,12 +22,19 @@
           "label": "Proyectos",
           "href": "/proyectos",
           "previewSummary": "Casos de estudio y trabajo seleccionado"
+        },
+        {
+          "label": "Contacto",
+          "href": "/contacto",
+          "previewSummary": ""
         }
       ],
       "cta": {
         "label": "Contacto",
-        "href": "#contacto"
-      }
+        "href": "/contacto"
+      },
+      "hideOnScroll": true,
+      "hideScrollMargin": 80
     },
     "motion": {
       "pace": "editorial",
@@ -47,7 +54,7 @@
         }
       ]
     },
-    "updatedAt": "2026-12-12T12:00:00.000Z"
+    "updatedAt": "2026-12-12T17:43:33.847Z"
   },
   "pages": [
     {
