@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Next.js, TypeScript & Static Export
+.next/
+out/
+.webhub-static-stash/
+*.tsbuildinfo
+
+# Local SQLite & Server Uploads
+data/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS & Logs
+.DS_Store
+*.log

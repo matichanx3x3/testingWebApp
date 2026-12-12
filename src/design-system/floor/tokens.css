@@ -1,0 +1,45 @@
+/* WebAppHub Design System — Shared Tokens (4px scale, nested radii, GPU curves) */
+
+:root {
+  /* 4px spacing scale */
+  --wh-space-1: 4px;
+  --wh-space-2: 8px;
+  --wh-space-3: 12px;
+  --wh-space-4: 16px;
+  --wh-space-5: 20px;
+  --wh-space-6: 24px;
+  --wh-space-8: 32px;
+  --wh-space-12: 48px;
+  --wh-space-16: 64px;
+  --wh-space-24: 96px;
+
+  /* Default surface & ink tokens (overridden by active theme preset or custom) */
+  --wh-bg: #f7f5f0;
+  --wh-surface: #efece4;
+  --wh-surface-raised: #ffffff;
+  --wh-border: rgba(23, 22, 20, 0.1);
+  --wh-text-primary: #171614;
+  --wh-text-secondary: #4a4741;
+  --wh-text-muted: #767168;
+  --wh-accent: #9f331c;
+  --wh-accent-text: #f7f5f0;
+
+  /* Typography */
+  --wh-font-display: Georgia, 'Times New Roman', serif;
+  --wh-font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --wh-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Nested radii & layout */
+  --wh-radius-control: 8px;
+  --wh-radius-card: 14px;
+  --wh-radius-panel: 18px;
+  --wh-container-max: 1200px;
+
+  /* Motion curves (Principio #5 & #18: ease-out enter, ease-in fast exit) */
+  --wh-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --wh-ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --wh-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --wh-dur-feedback: 120ms;
+  --wh-dur-enter: 240ms;
+  --wh-dur-exit: 120ms;
+}

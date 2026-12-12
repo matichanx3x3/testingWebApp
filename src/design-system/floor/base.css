@@ -1,0 +1,68 @@
+/* WebAppHub — The Floor (Hallmark + Unslop non-negotiable invariants) */
+
+html,
+body {
+  overflow-x: clip;
+  background-color: var(--wh-bg);
+  color: var(--wh-text-primary);
+  font-family: var(--wh-font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--wh-font-display);
+  font-weight: 500;
+  overflow-wrap: break-word;
+  min-width: 0;
+  color: var(--wh-text-primary);
+}
+
+/* Instant keyboard focus ring (Floor #6) */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--wh-accent);
+  outline-offset: 2px;
+  transition: none;
+}
+
+/* Capped & centered container (Floor #14) */
+.wh-container {
+  width: 100%;
+  max-width: var(--wh-container-max);
+  margin-inline: auto;
+  padding-inline: var(--wh-space-6);
+}
+
+/* Image-bearing grids never blow out track width (Floor #5) */
+.wh-grid-safe {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--wh-space-6);
+}
+
+.wh-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Minimum touch target (Fitts's Law >= 44x44) */
+.wh-target {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Reduced motion fallback (Floor #7) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

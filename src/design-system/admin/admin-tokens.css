@@ -1,0 +1,18 @@
+/* Unslop quiet graphite chrome for /admin — content carries color, chrome stays calm */
+
+.wh-admin-shell {
+  --wh-bg: #111214;
+  --wh-surface: #17191c;
+  --wh-surface-raised: #1e2126;
+  --wh-border: rgba(244, 245, 247, 0.09);
+  --wh-text-primary: #f1f2f4;
+  --wh-text-secondary: #a8adb8;
+  --wh-text-muted: #767c89;
+  --wh-accent: #e8eaed;
+  --wh-accent-text: #111214;
+  --wh-radius-control: 8px;
+  --wh-radius-card: 12px;
+  --wh-radius-panel: 16px;
+  background-color: var(--wh-bg);
+  color: var(--wh-text-primary);
+}

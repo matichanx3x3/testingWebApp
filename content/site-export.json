@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "exportedAt": "2026-12-12T12:00:00.000Z",
+  "config": {
+    "siteName": "WebAppHub Studio",
+    "tagline": "Portafolio editorial y bloques interactivos sin ruido.",
+    "favicon": "",
+    "baseUrl": "",
+    "theme": {
+      "preset": "editorial-paper"
+    },
+    "nav": {
+      "preset": "minimal-pill-morph",
+      "brandLabel": "WebAppHub",
+      "links": [
+        {
+          "label": "Inicio",
+          "href": "/",
+          "previewSummary": "Portada principal del sitio"
+        },
+        {
+          "label": "Proyectos",
+          "href": "/proyectos",
+          "previewSummary": "Casos de estudio y trabajo seleccionado"
+        }
+      ],
+      "cta": {
+        "label": "Contacto",
+        "href": "#contacto"
+      }
+    },
+    "motion": {
+      "pace": "editorial",
+      "reveal": "mask-wipe",
+      "pulseConfirm": true,
+      "iconBlurSwap": true,
+      "sharedElement": true,
+      "rubberBand": true,
+      "scrollSnap": true
+    },
+    "footer": {
+      "note": "Construido con WebAppHub",
+      "links": [
+        {
+          "label": "Admin",
+          "href": "/admin"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-12T12:00:00.000Z"
+  },
+  "pages": [
+    {
+      "id": "page-home",
+      "slug": "",
+      "title": "Inicio",
+      "description": "Portada principal de WebAppHub.",
+      "ogImage": "",
+      "status": "published",
+      "blocks": [
+        {
+          "id": "hero-1",
+          "type": "hero",
+          "visible": true,
+          "props": {
+            "headline": "Diseño editorial bajo control",
+            "subtitle": "Bloques estructurados, navegación componible y despliegue dual sin dependencias ocultas.",
+            "primaryCtaLabel": "Ver proyectos",
+            "primaryCtaHref": "/proyectos"
+          }
+        }
+      ],
+      "publishedBlocks": [
+        {
+          "id": "hero-1",
+          "type": "hero",
+          "visible": true,
+          "props": {
+            "headline": "Diseño editorial bajo control",
+            "subtitle": "Bloques estructurados, navegación componible y despliegue dual sin dependencias ocultas.",
+            "primaryCtaLabel": "Ver proyectos",
+            "primaryCtaHref": "/proyectos"
+          }
+        }
+      ],
+      "updatedAt": "2026-12-12T12:00:00.000Z"
+    }
+  ],
+  "media": []
+}
