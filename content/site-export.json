@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-12T17:43:33.849Z",
+  "exportedAt": "2026-12-12T18:02:22.351Z",
   "config": {
     "siteName": "WebAppHub Studio",
     "tagline": "Portafolio editorial y bloques interactivos sin ruido.",
@@ -64,36 +64,7 @@
       "description": "Portada principal de WebAppHub.",
       "ogImage": "",
       "status": "published",
-      "blocks": [
-        {
-          "id": "hero-1",
-          "type": "hero",
-          "visible": true,
-          "props": {
-            "headline": "Diseño editorial bajo control",
-            "subtitle": "Bloques estructurados, navegación componible y despliegue dual sin dependencias ocultas.",
-            "primaryCtaLabel": "Ver proyectos",
-            "primaryCtaHref": "/proyectos"
-          }
-        },
-        {
-          "id": "gallery-8cb7af34",
-          "type": "gallery",
-          "visible": true,
-          "props": {
-            "title": "Selección visual",
-            "caption": "",
-            "layout": "grid",
-            "items": [
-              {
-                "url": "/uploads/1797096381181-ConstanciaParticipacionTalleresGameJamSAITC.webp",
-                "alt": "",
-                "caption": ""
-              }
-            ]
-          }
-        }
-      ],
+      "blocks": [],
       "publishedBlocks": [
         {
           "id": "hero-1",
@@ -124,7 +95,7 @@
           }
         }
       ],
-      "updatedAt": "2026-12-12T17:26:32.240Z"
+      "updatedAt": "2026-12-12T18:02:22.348Z"
     },
     {
       "id": "page-b178eec8",
