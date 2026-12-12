@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-12T12:00:00.000Z",
+  "exportedAt": "2026-12-12T17:23:50.718Z",
   "config": {
     "siteName": "WebAppHub Studio",
     "tagline": "Portafolio editorial y bloques interactivos sin ruido.",
@@ -84,6 +84,27 @@
         }
       ],
       "updatedAt": "2026-12-12T12:00:00.000Z"
+    },
+    {
+      "id": "page-b178eec8",
+      "slug": "proyectos",
+      "title": "Proyectos",
+      "description": "",
+      "ogImage": "",
+      "status": "draft",
+      "blocks": [
+        {
+          "id": "hero-mxkop263",
+          "type": "hero",
+          "visible": true,
+          "props": {
+            "headline": "Proyectos",
+            "subtitle": ""
+          }
+        }
+      ],
+      "publishedBlocks": [],
+      "updatedAt": "2026-12-12T17:23:50.716Z"
     }
   ],
   "media": []
