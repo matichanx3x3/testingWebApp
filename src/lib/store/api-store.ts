@@ -25,9 +25,11 @@ export class ApiStore implements ContentStore {
   private readonly baseUrl: string;
   private readonly fetchImpl: typeof fetch;
 
-  constructor(baseUrl = '', fetchImpl: typeof fetch = fetch) {
+  constructor(baseUrl = '', fetchImpl?: typeof fetch) {
     this.baseUrl = baseUrl;
-    this.fetchImpl = fetchImpl;
+    this.fetchImpl = fetchImpl
+      ? (input, init) => fetchImpl(input, init)
+      : (input, init) => fetch(input, init);
   }
 
   private async request<T>(path: string, init?: RequestInit): Promise<T> {

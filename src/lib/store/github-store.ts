@@ -154,7 +154,10 @@ export class GitHubStore implements ContentStore {
     this.snapshotPath = options.snapshotPath ?? 'content/site-export.json';
     this.uploadsDir = options.uploadsDir ?? 'public/uploads';
     this.getToken = options.getToken;
-    this.fetchImpl = options.fetchImpl ?? fetch;
+    const customFetch = options.fetchImpl;
+    this.fetchImpl = customFetch
+      ? (input, init) => customFetch(input, init)
+      : (input, init) => fetch(input, init);
   }
 
   private headers(requireAuth: boolean): Record<string, string> {
