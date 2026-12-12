@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-12T17:26:32.241Z",
+  "exportedAt": "2026-12-12T17:35:01.065Z",
   "config": {
     "siteName": "WebAppHub Studio",
     "tagline": "Portafolio editorial y bloques interactivos sin ruido.",
@@ -139,6 +139,27 @@
       ],
       "publishedBlocks": [],
       "updatedAt": "2026-12-12T17:23:50.716Z"
+    },
+    {
+      "id": "page-5701bf05",
+      "slug": "contacto",
+      "title": "Contacto",
+      "description": "",
+      "ogImage": "",
+      "status": "draft",
+      "blocks": [
+        {
+          "id": "hero-mxkp3fev",
+          "type": "hero",
+          "visible": true,
+          "props": {
+            "headline": "Contacto",
+            "subtitle": ""
+          }
+        }
+      ],
+      "publishedBlocks": [],
+      "updatedAt": "2026-12-12T17:35:01.064Z"
     }
   ],
   "media": [
